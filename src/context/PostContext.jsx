@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { authFetch } from "../services/api";
+import { API_URL, authFetch } from "../services/api";
 
 const PostContext = createContext(null);
 
@@ -9,7 +9,7 @@ export function PostProvider({ children }) {
 
   async function loadPosts() {
     try {
-      const res = await authFetch("http://localhost:3000/posts");
+      const res = await authFetch(`${API_URL}/posts`);
       const data = await res.json();
       setPosts(data);
     } catch (err) {
@@ -25,7 +25,7 @@ export function PostProvider({ children }) {
 
   async function loadPostById(id) {
     try {
-      const res = await authFetch(`http://localhost:3000/posts/${id}`);
+      const res = await authFetch(`${API_URL}/posts/${id}`);
       const post = await res.json();
       return post;
     } catch (err) {
@@ -35,7 +35,7 @@ export function PostProvider({ children }) {
 
   async function toggleSave(id) {
     try {
-      const res = await authFetch(`http://localhost:3000/posts/${id}/save`, {
+      const res = await authFetch(`${API_URL}/posts/${id}/save`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
       });
@@ -48,7 +48,7 @@ export function PostProvider({ children }) {
 
   async function toggleLike(id) {
     try {
-      const res = await authFetch(`http://localhost:3000/posts/${id}/like`, {
+      const res = await authFetch(`${API_URL}/posts/${id}/like`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
       });
@@ -64,7 +64,7 @@ export function PostProvider({ children }) {
 
   async function createPost(postData) {
     try {
-      const res = await authFetch(`http://localhost:3000/posts`, {
+      const res = await authFetch(`${API_URL}/posts`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(postData),
@@ -78,7 +78,7 @@ export function PostProvider({ children }) {
 
   async function editPost(id, updatePost) {
     try {
-      const res = await authFetch(`http://localhost:3000/posts/${id}`, {
+      const res = await authFetch(`${API_URL}/posts/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updatePost),
@@ -92,7 +92,7 @@ export function PostProvider({ children }) {
 
   async function deletePost(id) {
     try {
-      const res = await authFetch(`http://localhost:3000/posts/${id}`, {
+      const res = await authFetch(`${API_URL}/posts/${id}`, {
         method: "DELETE",
       });
       const result = await res.json();

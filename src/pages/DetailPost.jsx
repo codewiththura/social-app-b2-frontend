@@ -13,7 +13,7 @@ function DetailPost() {
     async function fetchPost() {
       try {
         setLoading(true);
-        const res = await authFetch(`http://localhost:3000/posts/${id}`);
+        const res = await authFetch(`${API_URL}/posts/${id}`);
         const data = await res.json();
         setPost(data);
       } catch (err) {

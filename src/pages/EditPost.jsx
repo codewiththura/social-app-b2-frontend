@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { usePosts } from "../context/PostContext";
-import { authFetch } from "../services/api";
+import { API_URL, authFetch } from "../services/api";
 
 function EditPost() {
   const { id } = useParams();
@@ -48,13 +48,10 @@ function EditPost() {
     formData.append("photo", file);
 
     try {
-      const res = await authFetch(
-        `http://localhost:3000/posts/${postId}/photo`,
-        {
-          method: "POST",
-          body: formData,
-        },
-      );
+      const res = await authFetch(`${API_URL}/posts/${postId}/photo`, {
+        method: "POST",
+        body: formData,
+      });
       const result = await res.json();
 
       return result;

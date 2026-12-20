@@ -35,13 +35,10 @@ function CreatePost() {
     formData.append("photo", imageFile);
 
     try {
-      const res = await authFetch(
-        `http://localhost:3000/posts/${postId}/photo`,
-        {
-          method: "POST",
-          body: formData,
-        },
-      );
+      const res = await authFetch(`${API_URL}/posts/${postId}/photo`, {
+        method: "POST",
+        body: formData,
+      });
       const result = await res.json();
       return result;
     } catch (err) {

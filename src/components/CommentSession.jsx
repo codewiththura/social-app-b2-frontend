@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
-import { authFetch } from "../services/api";
+import { API_URL, authFetch } from "../services/api";
 
 function CommentSession({ postId }) {
   const [comments, setComments] = useState(null);
@@ -12,9 +12,7 @@ function CommentSession({ postId }) {
     async function fetchComments() {
       try {
         setLoading(true);
-        const res = await fetch(
-          `http://localhost:3000/posts/${postId}/comments`,
-        );
+        const res = await fetch(`${API_URL}/posts/${postId}/comments`);
         const data = await res.json();
         setComments(data);
       } catch (err) {
@@ -32,14 +30,11 @@ function CommentSession({ postId }) {
     if (!commentBody) return;
 
     try {
-      const res = await authFetch(
-        `http://localhost:3000/posts/${postId}/comments`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ body: commentBody }),
-        },
-      );
+      const res = await authFetch(`${API_URL}/posts/${postId}/comments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ body: commentBody }),
+      });
       const newComment = await res.json();
       setComments((prev) => [...prev, newComment]);
       setCommentBody("");

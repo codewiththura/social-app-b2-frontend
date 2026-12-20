@@ -54,7 +54,7 @@ function Navbar() {
             <>
               <div className="flex items-center gap-2 pl-3">
                 <img
-                  src={user.avaterUrl}
+                  src={user.avatarUrl}
                   alt={user.name}
                   className="w-8 h-8 rounded-full object-cover border border-gray-300"
                 />

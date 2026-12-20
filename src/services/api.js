@@ -1,3 +1,6 @@
+
+export const API_URL = import.meta.env.VITE_API_URL;
+
 export async function authFetch(endpoints, options = {}) {
     const token = localStorage.getItem("token");
 
